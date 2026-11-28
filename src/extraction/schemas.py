@@ -74,6 +74,8 @@ ExtractionOutput = Union[MeetingOutput, LectureOutput, InterviewOutput, VoiceNot
 
 
 class ExtractionResult(BaseModel):
+    model_config = {"protected_namespaces": ()}
+
     audio_type: AudioType
     output: ExtractionOutput
     model_name: str
