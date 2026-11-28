@@ -16,3 +16,5 @@ data/common_voice/
 *.mp3
 *.m4a
 *.pt
+data/test_set/audio/
+eval/__pycache__/

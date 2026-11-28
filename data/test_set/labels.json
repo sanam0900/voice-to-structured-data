@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "sample_meeting_01.wav",
+    "audio_type": "meeting",
+    "reference_text": "Let's review the action items from last week. Alice will finalize the report by Friday. Bob needs to set up the CI pipeline. We decided to use PostgreSQL for the database.",
+    "gold_action_items": ["Alice will finalize the report by Friday", "Bob needs to set up the CI pipeline"],
+    "gold_decisions": ["Use PostgreSQL for the database"],
+    "query": "action items about report",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "sample_lecture_01.wav",
+    "audio_type": "lecture",
+    "reference_text": "Today we cover neural networks. A neural network consists of layers of neurons. The activation function introduces non-linearity. Backpropagation is used for training.",
+    "gold_action_items": ["Review backpropagation derivation for the exam"],
+    "gold_decisions": [],
+    "query": "how are neural networks trained",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "sample_interview_01.wav",
+    "audio_type": "interview",
+    "reference_text": "The interviewer asked about the candidate's experience with distributed systems. The candidate said they had three years of experience with Kafka and had built a real-time event pipeline.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "distributed systems experience",
+    "relevant_doc_ids": []
+  }
+]
