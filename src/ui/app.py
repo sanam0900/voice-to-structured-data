@@ -42,7 +42,7 @@ with tab_upload:
     with col1:
         uploaded = st.file_uploader(
             "Choose an audio file",
-            type=["mp3", "wav", "m4a", "ogg", "flac", "webm"],
+            type=["mp3", "wav", "m4a", "ogg", "flac", "webm", "mp4", "mov", "mkv"],
         )
     with col2:
         audio_type = st.selectbox(
@@ -71,16 +71,74 @@ with tab_upload:
 
         st.success(f"Done! Stored as `{result['doc_id'][:8]}…` · {result['duration']:.1f}s · {result['language'].upper()}")
 
+        structured = result["structured"]
+
+        # ── Summary ──────────────────────────────────────────────────────────
+        st.subheader("Summary")
+        st.info(structured.get("summary", result["summary"]))
+
+        # ── Structured fields ─────────────────────────────────────────────────
         col_t, col_s = st.columns(2)
         with col_t:
-            st.subheader("Transcript")
-            st.text_area("", result["transcript"], height=300, label_visibility="collapsed")
-        with col_s:
-            st.subheader("Extracted Data")
-            st.json(result["structured"])
+            # Action items / key points
+            action_items = structured.get("action_items", structured.get("key_points", structured.get("key_concepts", [])))
+            if action_items:
+                st.subheader("Action Items" if result["audio_type"] == "meeting" else "Key Points")
+                for item in action_items:
+                    st.markdown(f"- {item}")
 
-        with st.expander("Summary"):
-            st.write(result["summary"])
+            decisions = structured.get("decisions", [])
+            if decisions:
+                st.subheader("Decisions")
+                for d in decisions:
+                    st.markdown(f"- {d}")
+
+        with col_s:
+            topics = structured.get("key_topics", structured.get("main_themes", structured.get("takeaways", [])))
+            if topics:
+                st.subheader("Key Topics")
+                for t in topics:
+                    st.markdown(f"- {t}")
+
+            participants = structured.get("participants", [])
+            if participants:
+                st.subheader("Participants")
+                st.markdown(", ".join(participants))
+
+        # ── Speaker segments (meeting only) ───────────────────────────────────
+        speaker_segments = structured.get("speaker_segments", [])
+        if speaker_segments:
+            st.subheader("Conversation")
+            colors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"]
+            speaker_color = {}
+            color_idx = 0
+            for seg in speaker_segments:
+                speaker = seg.get("speaker", "Unknown")
+                if speaker not in speaker_color:
+                    speaker_color[speaker] = colors[color_idx % len(colors)]
+                    color_idx += 1
+                color = speaker_color[speaker]
+                st.markdown(
+                    f'<div style="margin:6px 0; padding:8px 12px; border-left:4px solid {color}; border-radius:4px; background:#f9f9f9">'
+                    f'<span style="font-weight:bold; color:{color}">{speaker}</span><br>'
+                    f'<span style="color:#333">{seg.get("text","")}</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+        else:
+            # Fallback: format plain transcript into readable paragraphs
+            with st.expander("Transcript"):
+                sentences = result["transcript"].replace(". ", ".\n").split("\n")
+                paragraphs = []
+                chunk = []
+                for i, s in enumerate(sentences):
+                    chunk.append(s)
+                    if len(chunk) >= 5:
+                        paragraphs.append(" ".join(chunk))
+                        chunk = []
+                if chunk:
+                    paragraphs.append(" ".join(chunk))
+                st.markdown("\n\n".join(paragraphs))
 
         st.download_button(
             "Download JSON",

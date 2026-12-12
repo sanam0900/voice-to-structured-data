@@ -3,31 +3,23 @@ from __future__ import annotations
 import os
 from typing import List
 
-from openai import OpenAI
+from google import genai
 
 
 class Embedder:
-    """Wraps OpenAI text-embedding-3-small for generating dense vectors."""
+    """Wraps Google gemini-embedding-001 for generating dense vectors."""
 
-    MODEL = "text-embedding-3-small"
-    DIMENSIONS = 1536
+    MODEL = "gemini-embedding-001"
+    DIMENSIONS = 3072
 
     def __init__(self, api_key: str | None = None):
-        self._client = OpenAI(api_key=api_key or os.environ["OPENAI_API_KEY"])
+        self._client = genai.Client(api_key=api_key or os.environ["GOOGLE_API_KEY"])
 
     def embed(self, text: str) -> List[float]:
-        response = self._client.embeddings.create(
-            model=self.MODEL,
-            input=text,
-        )
-        return response.data[0].embedding
+        result = self._client.models.embed_content(model=self.MODEL, contents=text)
+        return list(result.embeddings[0].values)
 
     def embed_batch(self, texts: List[str]) -> List[List[float]]:
         if not texts:
             return []
-        response = self._client.embeddings.create(
-            model=self.MODEL,
-            input=texts,
-        )
-        # API returns items in the same order as input
-        return [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
+        return [self.embed(t) for t in texts]

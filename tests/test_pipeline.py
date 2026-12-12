@@ -114,14 +114,13 @@ class TestExtractor:
             key_topics=["budget"],
         )
 
-        with patch("src.extraction.extractor.ChatOpenAI"):
+        with patch("src.extraction.extractor.genai.Client"):
             extractor = Extractor(api_key="fake")
-            # Patch the chain invocation directly
             with patch.object(extractor, "extract", return_value=ExtractionResult(
                 audio_type=AudioType.meeting,
                 output=fake_output,
-                model_name="gpt-4o-mini",
-            )) as mock_extract:
+                model_name="gemini-3.5-flash-lite",
+            )):
                 result = extractor.extract("Some transcript.", AudioType.meeting)
 
         assert result.audio_type == AudioType.meeting
@@ -134,22 +133,23 @@ class TestEmbedder:
     def test_embed_returns_list(self):
         from src.embeddings import Embedder
 
-        with patch("src.embeddings.embedder.OpenAI") as mock_cls:
+        with patch("src.embeddings.embedder.genai.Client") as mock_cls:
             mock_client = MagicMock()
             mock_cls.return_value = mock_client
-            fake_embedding = [0.1] * 1536
-            mock_client.embeddings.create.return_value = MagicMock(
-                data=[MagicMock(embedding=fake_embedding, index=0)]
+            fake_embedding = MagicMock()
+            fake_embedding.values = [0.1] * 3072
+            mock_client.models.embed_content.return_value = MagicMock(
+                embeddings=[fake_embedding]
             )
             e = Embedder(api_key="fake")
             result = e.embed("hello world")
 
         assert isinstance(result, list)
-        assert len(result) == 1536
+        assert len(result) == 3072
 
     def test_embed_batch_empty(self):
         from src.embeddings import Embedder
-        with patch("src.embeddings.embedder.OpenAI"):
+        with patch("src.embeddings.embedder.genai.Client"):
             e = Embedder(api_key="fake")
             assert e.embed_batch([]) == []
 

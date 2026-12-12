@@ -32,7 +32,7 @@ class TranscriptResult:
 class Transcriber:
     """Wraps OpenAI Whisper for audio transcription with timestamps."""
 
-    _SUPPORTED_EXTS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm"}
+    _SUPPORTED_EXTS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm", ".mp4", ".mov", ".mkv"}
 
     def __init__(self, model_name: str = "base"):
         self.model_name = model_name

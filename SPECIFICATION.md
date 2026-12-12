@@ -6,7 +6,7 @@ Sanampreet Singh (IY1GIG) - sanampreet0900@gmail.com
 
 ## Introduction
 
-Meetings, lectures, and voice notes contain valuable information that gets lost because manually reviewing audio is time-consuming. This project builds an end-to-end pipeline that accepts audio recordings, transcribes them using OpenAI Whisper, extracts structured data (action items, key concepts, summaries) via a LangChain extraction chain, and stores the results in a Qdrant vector database for semantic search across all past recordings.
+Meetings, lectures, and voice notes contain valuable information that gets lost because manually reviewing audio is time-consuming. This project builds an end-to-end pipeline that accepts audio recordings, transcribes them using OpenAI Whisper, extracts structured data (action items, key concepts, summaries) via a Gemini-powered extraction chain with Pydantic schemas, and stores the results in a Qdrant vector database for semantic search across all past recordings.
 
 ## Main objectives
 
@@ -35,16 +35,16 @@ AMI and LibriSpeech will be downloaded via their official scripts. Common Voice 
 
 ![Architecture Diagram](docs/Updated.drawio.png)
 
-The pipeline flows left to right: the user uploads audio via Streamlit → FastAPI routes it to Whisper for transcription → the transcript is passed to a LangChain structured extraction chain (with Pydantic output schemas) → the structured output is embedded with OpenAI Embeddings → vectors and payload are stored in Qdrant → semantic search queries are handled by Qdrant's ANN index and results are returned to the UI.
+The pipeline flows left to right: the user uploads audio via Streamlit → FastAPI routes it to Whisper for transcription → the transcript is passed to a Gemini-powered structured extraction chain (with Pydantic output schemas) → the structured output is embedded with Google Gemini Embedding 001 → vectors and payload are stored in Qdrant → semantic search queries are handled by Qdrant's ANN index and results are returned to the UI.
 
 ## Used technologies
 
 | Technology | Origin | Purpose in the project |
 | --- | --- | --- |
 | OpenAI Whisper | course (Lab 3/5) | Transcribes audio files to text with timestamps |
-| LangChain | course (Lab 4) | Structured extraction chain: prompt → LLM → parsed output |
-| Pydantic | course (Lab 4/6) | Defines output schemas (MeetingOutput, LectureOutput) for LangChain |
-| OpenAI Embeddings | course (Lab 2) | Embeds transcripts and summaries into vectors for retrieval |
+| Gemini 3.5-flash-lite | course (Lab 4) | LLM for structured extraction: prompt → parsed JSON output |
+| Pydantic | course (Lab 4/6) | Defines output schemas (MeetingOutput, LectureOutput) for extraction |
+| Gemini Embedding 001 | course (Lab 2) | Embeds transcripts and summaries into vectors for retrieval |
 | FastAPI | course (Lab 6) | Serves /transcribe, /search, /export endpoints |
 | Streamlit | course (Lab 6) | User-facing UI for upload, search, and results display |
 | Qdrant | new | Vector database for persistent storage and filtered semantic search |
