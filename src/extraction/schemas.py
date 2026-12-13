@@ -13,6 +13,11 @@ class AudioType(str, Enum):
     voice_note = "voice_note"
 
 
+class SpeakerSegment(BaseModel):
+    speaker: str = Field(description="Speaker name or 'Speaker A/B/C' if unknown")
+    text: str = Field(description="What this speaker said in this segment")
+
+
 class MeetingOutput(BaseModel):
     summary: str = Field(description="2-4 sentence summary of the meeting")
     action_items: List[str] = Field(
@@ -27,6 +32,10 @@ class MeetingOutput(BaseModel):
     participants: List[str] = Field(
         default_factory=list,
         description="Names or roles of participants if mentioned",
+    )
+    speaker_segments: List[SpeakerSegment] = Field(
+        default_factory=list,
+        description="Transcript broken into speaker turns. Identify speakers by name if mentioned, otherwise use Speaker A, Speaker B etc. Group consecutive sentences by the same speaker into one segment.",
     )
 
 

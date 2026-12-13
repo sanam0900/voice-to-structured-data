@@ -1,8 +1,6 @@
 # Demo Video
 
-> To be added before December 13, 2026.
-
-**Link:** TBD
+**Link:** https://drive.google.com/file/d/1Amk01A6Goue6aJI6VUzEfXD8uPuSCkL-/view?usp=sharing
 
 **Duration:** 3–5 minutes  
 **Language:** English  

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import json
 import os
 from typing import Union
 
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import PydanticOutputParser
+from google import genai
+from google.genai import types
 
 from .schemas import (
     AudioType,
@@ -47,33 +47,38 @@ _SYSTEM_PROMPTS = {
 
 
 class Extractor:
-    """LangChain-based structured extraction for each audio type."""
+    """Google Gemini-based structured extraction for each audio type."""
 
-    def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None):
+    def __init__(self, model: str = "gemini-3.5-flash-lite", api_key: str | None = None):
         self.model_name = model
-        self._llm = ChatOpenAI(
-            model=model,
-            temperature=0,
-            api_key=api_key or os.environ["OPENAI_API_KEY"],
-        )
+        self._client = genai.Client(api_key=api_key or os.environ["GOOGLE_API_KEY"])
 
     def extract(self, transcript: str, audio_type: AudioType) -> ExtractionResult:
         schema_cls = _SCHEMA_MAP[audio_type]
-        parser = PydanticOutputParser(pydantic_object=schema_cls)
+        schema_json = json.dumps(schema_cls.model_json_schema(), indent=2)
 
-        prompt = ChatPromptTemplate.from_messages(
-            [
-                ("system", _SYSTEM_PROMPTS[audio_type]),
-                (
-                    "human",
-                    "Here is the transcript:\n\n{transcript}\n\n"
-                    "Extract the structured data.\n\n{format_instructions}",
-                ),
-            ]
-        ).partial(format_instructions=parser.get_format_instructions())
+        prompt = (
+            f"{_SYSTEM_PROMPTS[audio_type]}\n\n"
+            f"Here is the transcript:\n\n{transcript}\n\n"
+            f"Extract the structured data and return ONLY valid JSON matching this schema:\n"
+            f"{schema_json}\n\n"
+            f"Return only the JSON object, no markdown, no explanation."
+        )
 
-        chain = prompt | self._llm | parser
-        output = chain.invoke({"transcript": transcript})
+        response = self._client.models.generate_content(
+            model=self.model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(temperature=0),
+        )
+
+        raw = response.text.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        raw = raw.strip()
+
+        output = schema_cls.model_validate_json(raw)
 
         return ExtractionResult(
             audio_type=audio_type,

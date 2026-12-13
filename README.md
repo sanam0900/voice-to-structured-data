@@ -18,7 +18,7 @@ An end-to-end pipeline that transcribes audio recordings and extracts structured
 ### Prerequisites
 - Python 3.11+
 - Docker (for Qdrant)
-- OpenAI API key
+- Google API key (for Gemini extraction + embeddings)
 
 ### Installation
 

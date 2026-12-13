@@ -1,29 +1,332 @@
 [
   {
-    "filename": "sample_meeting_01.wav",
-    "audio_type": "meeting",
-    "reference_text": "Let's review the action items from last week. Alice will finalize the report by Friday. Bob needs to set up the CI pipeline. We decided to use PostgreSQL for the database.",
-    "gold_action_items": ["Alice will finalize the report by Friday", "Bob needs to set up the CI pipeline"],
-    "gold_decisions": ["Use PostgreSQL for the database"],
-    "query": "action items about report",
-    "relevant_doc_ids": []
-  },
-  {
-    "filename": "sample_lecture_01.wav",
+    "filename": "lecture_01.wav",
     "audio_type": "lecture",
-    "reference_text": "Today we cover neural networks. A neural network consists of layers of neurons. The activation function introduces non-linearity. Backpropagation is used for training.",
-    "gold_action_items": ["Review backpropagation derivation for the exam"],
-    "gold_decisions": [],
-    "query": "how are neural networks trained",
+    "reference_text": "mister quilter is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gold_key_concepts": [
+      "mister",
+      "quilter",
+      "is",
+      "the",
+      "apostle"
+    ],
+    "gold_action_items": [],
+    "query": "mister quilter is the",
     "relevant_doc_ids": []
   },
   {
-    "filename": "sample_interview_01.wav",
-    "audio_type": "interview",
-    "reference_text": "The interviewer asked about the candidate's experience with distributed systems. The candidate said they had three years of experience with Kafka and had built a real-time event pipeline.",
+    "filename": "lecture_02.wav",
+    "audio_type": "lecture",
+    "reference_text": "nor is mister quilter's manner less interesting than his matter",
+    "gold_key_concepts": [
+      "nor",
+      "is",
+      "mister",
+      "quilter's",
+      "manner"
+    ],
+    "gold_action_items": [],
+    "query": "nor is mister quilter's",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_03.wav",
+    "audio_type": "lecture",
+    "reference_text": "he tells us that at this festive season of the year with christmas and roast beef looming before us similes drawn from eating and its results occur most readily to the mind",
+    "gold_key_concepts": [
+      "he",
+      "tells",
+      "us",
+      "that",
+      "at"
+    ],
+    "gold_action_items": [],
+    "query": "he tells us that",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_04.wav",
+    "audio_type": "lecture",
+    "reference_text": "he has grave doubts whether sir frederick leighton's work is really greek after all and can discover in it but little of rocky ithaca",
+    "gold_key_concepts": [
+      "he",
+      "has",
+      "grave",
+      "doubts",
+      "whether"
+    ],
+    "gold_action_items": [],
+    "query": "he has grave doubts",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_05.wav",
+    "audio_type": "lecture",
+    "reference_text": "linnell's pictures are a sort of up guards and at em paintings and mason's exquisite idylls are as national as a jingo poem mister birket foster's landscapes smile at one much in the same way that mister carker used to flash his teeth and mister john collier gives his sitter a cheerful slap on the back before he says like a shampooer in a turkish bath next man",
+    "gold_key_concepts": [
+      "linnell's",
+      "pictures",
+      "are",
+      "a",
+      "sort"
+    ],
+    "gold_action_items": [],
+    "query": "linnell's pictures are a",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_06.wav",
+    "audio_type": "lecture",
+    "reference_text": "it is obviously unnecessary for us to point out how luminous these criticisms are how delicate in expression",
+    "gold_key_concepts": [
+      "it",
+      "is",
+      "obviously",
+      "unnecessary",
+      "for"
+    ],
+    "gold_action_items": [],
+    "query": "it is obviously unnecessary",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_07.wav",
+    "audio_type": "lecture",
+    "reference_text": "on the general principles of art mister quilter writes with equal lucidity",
+    "gold_key_concepts": [
+      "on",
+      "the",
+      "general",
+      "principles",
+      "of"
+    ],
+    "gold_action_items": [],
+    "query": "on the general principles",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_08.wav",
+    "audio_type": "lecture",
+    "reference_text": "painting he tells us is of a different quality to mathematics and finish in art is adding more fact",
+    "gold_key_concepts": [
+      "painting",
+      "he",
+      "tells",
+      "us",
+      "is"
+    ],
+    "gold_action_items": [],
+    "query": "painting he tells us",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_09.wav",
+    "audio_type": "lecture",
+    "reference_text": "as for etchings they are of two kinds british and foreign",
+    "gold_key_concepts": [
+      "as",
+      "for",
+      "etchings",
+      "they",
+      "are"
+    ],
+    "gold_action_items": [],
+    "query": "as for etchings they",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "lecture_10.wav",
+    "audio_type": "lecture",
+    "reference_text": "he laments most bitterly the divorce that has been made between decorative art and what we usually call pictures makes the customary appeal to the last judgment and reminds us that in the great days of art michael angelo was the furnishing upholsterer",
+    "gold_key_concepts": [
+      "he",
+      "laments",
+      "most",
+      "bitterly",
+      "the"
+    ],
+    "gold_action_items": [],
+    "query": "he laments most bitterly",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_01.wav",
+    "audio_type": "meeting",
+    "reference_text": "near the fire and the ornaments fred brought home from india on the mantel board",
     "gold_action_items": [],
     "gold_decisions": [],
-    "query": "distributed systems experience",
+    "query": "near the fire and",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_02.wav",
+    "audio_type": "meeting",
+    "reference_text": "in fact he is quite severe on mister ruskin for not recognising that a picture should denote the frailty of man and remarks with pleasing courtesy and felicitous grace that many phases of feeling",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "in fact he is",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_03.wav",
+    "audio_type": "meeting",
+    "reference_text": "only unfortunately his own work never does get good",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "only unfortunately his own",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_04.wav",
+    "audio_type": "meeting",
+    "reference_text": "mister quilter has missed his chance for he has failed even to make himself the tupper of painting",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "mister quilter has missed",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_05.wav",
+    "audio_type": "meeting",
+    "reference_text": "by harry quilter m a",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "by harry quilter m",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_06.wav",
+    "audio_type": "meeting",
+    "reference_text": "because you were sleeping instead of conquering the lovely rose princess has become a fiddle without a bow while poor shaggy sits there a cooing dove",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "because you were sleeping",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_07.wav",
+    "audio_type": "meeting",
+    "reference_text": "he has gone and gone for good answered polychrome who had managed to squeeze into the room beside the dragon and had witnessed the occurrences with much interest",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "he has gone and",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_08.wav",
+    "audio_type": "meeting",
+    "reference_text": "i have remained a prisoner only because i wished to be one and with this he stepped forward and burst the stout chains as easily as if they had been threads",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "i have remained a",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_09.wav",
+    "audio_type": "meeting",
+    "reference_text": "the little girl had been asleep but she heard the raps and opened the door",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "the little girl had",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "meeting_10.wav",
+    "audio_type": "meeting",
+    "reference_text": "the king has fled in disgrace and your friends are asking for you",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "the king has fled",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_01.wav",
+    "audio_type": "voice_note",
+    "reference_text": "we must be cautious with creating new rules because much is still unclear about future developments of financial technologies.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "we must be cautious",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_02.wav",
+    "audio_type": "voice_note",
+    "reference_text": "through its external financial instruments and the european development fund the eu provides billions of euros in assistance to third countries through international organisations among other channels.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "through its external financial",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_03.wav",
+    "audio_type": "voice_note",
+    "reference_text": "if corruption is not addressed drastically mfa funds should not be delivered to ukraine.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "if corruption is not",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_04.wav",
+    "audio_type": "voice_note",
+    "reference_text": "for all iraqi citizens in general and the turkmen in particular because they have been numerously targeted on a large scale.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "for all iraqi citizens",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_05.wav",
+    "audio_type": "voice_note",
+    "reference_text": "and improved transparency for all trade agreements in future.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "and improved transparency for",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_06.wav",
+    "audio_type": "voice_note",
+    "reference_text": "it is also necessary that such information be reliable meaning it must be controlled in a very strict manner.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "it is also necessary",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_07.wav",
+    "audio_type": "voice_note",
+    "reference_text": "the eu and its member states are clearly not doing enough to ensure corporate accountability and legal redress.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "the eu and its",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_08.wav",
+    "audio_type": "voice_note",
+    "reference_text": "as my colleague boris johnson the mayor of london has put it this is not a clash of civilizations;",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "as my colleague boris",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_09.wav",
+    "audio_type": "voice_note",
+    "reference_text": "responsibility must rest with the relevant member states and other stakeholders directly involved on the ground.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "responsibility must rest with",
+    "relevant_doc_ids": []
+  },
+  {
+    "filename": "edge_10.wav",
+    "audio_type": "voice_note",
+    "reference_text": "we have to stop all supplies of military equipment to the undemocratic governments in the region.",
+    "gold_action_items": [],
+    "gold_decisions": [],
+    "query": "we have to stop",
     "relevant_doc_ids": []
   }
 ]

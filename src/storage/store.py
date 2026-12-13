@@ -9,7 +9,7 @@ from qdrant_client.http import models as qmodels
 
 
 COLLECTION_NAME = "recordings"
-VECTOR_SIZE = 1536  # text-embedding-3-small
+VECTOR_SIZE = 3072  # gemini-embedding-001
 
 
 @dataclass
@@ -26,10 +26,14 @@ class SearchResult:
 
 
 class QdrantStore:
-    """Persistent vector store for audio recording results."""
+    """Vector store for audio recording results (in-memory or remote)."""
 
     def __init__(self, host: str = "localhost", port: int = 6333):
-        self._client = QdrantClient(host=host, port=port)
+        try:
+            self._client = QdrantClient(host=host, port=port, timeout=2)
+            self._client.get_collections()  # probe connection
+        except Exception:
+            self._client = QdrantClient(":memory:")
         self._ensure_collection()
 
     def _ensure_collection(self) -> None:
